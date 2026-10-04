@@ -10,10 +10,8 @@ Kelimeleri üretirken veya ararken şu basit kuralları kullanırız:
 |---|---|---|
 | **`+`** veya **`\|`** | **VEYA (Seçim)** | İki seçenekten sadece birini seçmenizi söyler.<br>Örnek: `a + b` demek, "Ya 'a' olsun, ya da 'b' olsun" demektir. |
 | **Yanyana Yazmak** | **BİRLEŞTİRME (Sıralama)** | Harflerin arka arkaya kesin bir sırayla gelmesi gerektiğini belirtir.<br>Örnek: `ab` demek, "Önce 'a' gelsin, hemen ardından 'b' gelsin" demektir. |
-| **`*` (Yıldız)** | **İSTEDİĞİN KADAR (Boşluk Dahil)** | İlgili harfin hiç gelmeyebileceğini (boş kelime) veya sonsuz kez art arda gelebileceğini söyler.<br>Örnek: `a*` demek, "Hiç yok, a, aa, aaa..." demektir. |
-| **`+` (Artı)** | **EN AZ BİR TANE (Boşluk Hariç)** | İlgili harfin kesinlikle en az bir kez olması gerektiğini, sonrasında sınırsız tekrarlanabileceğini söyler.<br>Örnek: `a+` demek, "a, aa, aaa..." demektir. (Hiç olmama durumu yoktur).
-
-> **Aklınızda Bulunsun:** Matematiksel formal dillerde `+` işareti çoğunlukla "VEYA" analamında (`a + b`) kullanılır. Harfin tepesine yazıldığında ise (`a+`) "en az bir tane" anlamına gelir.
+| **`*` (Yıldız)** | **İSTEDİĞİN KADAR (Boşluk Dahil)** | İlgili harfin hiç gelmeyebileceğini (boş kelime) veya sonsuz kez art arda gelebileceğini söyler.<br>Örnek: ${a^*}$ demek, "Hiç yok, a, aa, aaa..." demektir. |
+| **`+` (Artı)** | **EN AZ BİR TANE (Boşluk Hariç)** | İlgili harfin kesinlikle en az bir kez olması gerektiğini, sonrasında sınırsız tekrarlanabileceğini söyler.<br>Örnek: ${a^+}$ demek, "a, aa, aaa..." demektir. (Hiç olmama durumu yoktur).
 
 ## 3. En Temel Yapılar: Sözlüğümüz
 - **$\emptyset$ (Boş Küme):** Hiçbir şey yok. İçi boş bir kutu.
