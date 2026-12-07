@@ -30,55 +30,38 @@ Her iki makine de altılı (6-tuple) olarak tanımlanır: M = (Q, Σ, Δ, δ, λ
 
 > Gösterim: Moore makinelerinde çıktı durumun içine **"durum / çıktı"** biçiminde, Mealy makinelerinde ise kenarın üzerine **"girdi / çıktı"** biçiminde yazılır. Çıktılı otomatalarda kabul durumu olmadığından çift çember kullanılmaz.
 
-**Örnek 1 — Moore Makinesi: okunan 1'lerin sayısının mod 2 değerini (eşlik/parity) veren makine:**
-q0: şimdiye kadar çift sayıda 1 okundu, q1: tek sayıda 1 okundu.
+**Örnek 1 — Moore Makinesi: son okunan biti gösterme**
+q0'ın çıktısı 0, q1'in çıktısı 1'dir. Başlangıç durumu q0 olduğundan henüz girdi okunmadan ilk çıktı 0'dır. Her bit okunduğunda makine, o bitin çıktısını taşıyan duruma geçer.
 
 ```mermaid
 graph LR
     S[ ] --> q0(("q0 / 0"))
+    q0 -->|0| q0
     q0 -->|1| q1(("q1 / 1"))
-    q1 -->|1| q0
-    q0 -->|0| q0
-    q1 -->|0| q1
+    q1 -->|0| q0
+    q1 -->|1| q1
     style S fill:none,stroke:none
 ```
 
-Örnek: girdi 1101 → durumlar q0 q1 q0 q0 q1 → çıktı 01001.
+Girdi **101** → durumlar q0, q1, q0, q1 → çıktı **0101**.
 
-**Örnek 2 — Mealy Makinesi: ardışık iki bitin XOR'unu üreten makine:**
-Durum, bir önceki okunan biti saklar (q0: önceki bit 0, q1: önceki bit 1; başlangıçta önceki bit 0 kabul edilir). Her geçişte çıktı = (önceki bit) XOR (okunan bit) olur. Kenarlar "girdi / çıktı" biçiminde etiketlenir.
-
-```mermaid
-graph LR
-    S[ ] --> q0((q0))
-    q0 -->|"0 / 0"| q0
-    q0 -->|"1 / 1"| q1((q1))
-    q1 -->|"0 / 1"| q0
-    q1 -->|"1 / 0"| q1
-    style S fill:none,stroke:none
-```
-
-Örnek: girdi 0110 → çıktı 0101.
-
-**Örnek 3 — Moore Makinesi: '11' alt dizesini algılayan makine:**
-Son okunan iki sembol "11" ise çıktı 1, aksi halde 0 olur (örtüşen oluşumlar da algılanır). q1: son sembol 1 ancak öncesinde "11" yok, q2: son iki sembol "11".
+**Örnek 2 — Moore Makinesi: okunan 1'lerin sayısı tek mi?**
+q0, şimdiye kadar çift sayıda 1 okunduğunu ve 0 çıktısını; q1, tek sayıda 1 okunduğunu ve 1 çıktısını gösterir. 0 okununca durum değişmez, 1 okununca durum değişir.
 
 ```mermaid
 graph LR
     S[ ] --> q0(("q0 / 0"))
-    q0 -->|1| q1(("q1 / 0"))
     q0 -->|0| q0
-    q1 -->|1| q2(("q2 / 1"))
-    q1 -->|0| q0
-    q2 -->|1| q2
-    q2 -->|0| q0
+    q0 -->|1| q1(("q1 / 1"))
+    q1 -->|0| q1
+    q1 -->|1| q0
     style S fill:none,stroke:none
 ```
 
-Örnek: girdi 0111 → durumlar q0 q0 q1 q2 q2 → çıktı 00011. Çıktıdaki 1'lerin sayısı, girdideki (örtüşen) "11" oluşumlarının sayısını verir.
+Girdi **110** → durumlar q0, q1, q0, q0 → çıktı **0100**.
 
-**Örnek 4 — Mealy Makinesi: girdi sembolünü tersine çeviren (NOT) makine:**
-Tek durumlu, her girdi biti için tümleyenini üreten dönüştürücü.
+**Örnek 3 — Mealy Makinesi: biti tersleme**
+Tek durumlu makine, okuduğu 0 için 1; 1 için 0 üretir. Kenar etiketleri "girdi / çıktı" biçimindedir.
 
 ```mermaid
 graph LR
@@ -88,14 +71,31 @@ graph LR
     style S fill:none,stroke:none
 ```
 
-**Örnek 5 — Mealy'den Moore'a dönüşüm:**
+Girdi **011** → çıktı **100**.
+
+**Örnek 4 — Mealy Makinesi: art arda iki 1'i algılama**
+q0'da önceki bit 1 değildir; q1'de önceki bit 1'dir. Yalnızca q1 durumunda bir 1 daha okunursa çıktı 1 olur. Diğer geçişlerde çıktı 0'dır.
+
+```mermaid
+graph LR
+    S[ ] --> q0((q0))
+    q0 -->|"0 / 0"| q0
+    q0 -->|"1 / 0"| q1((q1))
+    q1 -->|"0 / 0"| q0
+    q1 -->|"1 / 1"| q1
+    style S fill:none,stroke:none
+```
+
+Girdi **0111** → çıktı **0011**. Üçüncü ve dördüncü bitler okunurken bir önceki bit de 1'dir.
+
+### Mealy'den Moore'a dönüşüm
 Yöntem: Mealy makinesinde q durumuna **b çıktısıyla gelen** her geçiş için Moore makinesinde λ = b olan ayrı bir [q, b] durumu oluşturulur. Geçişler şöyle tanımlanır:
 
 δ'([q, b], a) = [δ(q, a), λ(q, a)]
 
 Başlangıç durumu q0'a hiç geçiş gelmiyorsa ek olarak [q0, -] gibi bir başlangıç durumu eklenir; Moore makinesinin ilk çıktısı (başlangıç durumunun çıktısı) eşdeğerlik karşılaştırmasında göz ardı edilir.
 
-Örnek 4'teki NOT makinesine uygulayalım. q0'a hem 0 hem 1 çıktısıyla geçiş geldiği için q0 iki duruma bölünür: [q0, 0] ve [q0, 1].
+Örnek 3'teki bit tersleme makinesine uygulayalım. q0'a hem 0 hem 1 çıktısıyla geçiş geldiği için q0 iki duruma bölünür: [q0, 0] ve [q0, 1].
 
 | Moore Durumu | Çıktı | 0 | 1 |
 |---|---|---|---|
@@ -130,5 +130,5 @@ graph LR
 ## 5. Alıştırma Soruları
 1. Girdi dizisindeki 0 sayısını mod 3 hesaplayan bir Moore makinesi tasarlayınız.
 2. Σ = {a, b} üzerinde, son okunan iki sembol "ab" olduğunda 1, aksi halde 0 çıktısı veren bir Mealy makinesi tasarlayınız.
-3. Örnek 2'deki Mealy makinesini Moore makinesine dönüştürünüz.
+3. Örnek 4'teki Mealy makinesini Moore makinesine dönüştürünüz.
 4. Mealy ve Moore makinelerinin hangi uygulama alanlarında (örn. sayaçlar, kontrol devreleri) kullanıldığını araştırınız.

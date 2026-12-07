@@ -207,16 +207,21 @@ graph LR
 ```
 
 **Örnek 3 — DFA'dan Düzenli İfadeye (Durum Eleme):**
-Aşağıdaki (kısmi) DFA'dan q1 durumu elenerek düzenli ifade elde edilir. Tanımsız geçişler ölü duruma gider ve dile katkı sağlamaz. Yöntem; başlangıç durumuna gelen ve tek kabul durumundan çıkan kenar olmamasını gerektirir. Bu koşullar sağlanmıyorsa önce ε-geçişleriyle yeni bir başlangıç ve yeni bir kabul durumu eklenir. Burada q0'a gelen ve q2'den çıkan kenar olmadığından koşullar zaten sağlanmaktadır.
+Aşağıdaki DFA'nın alfabesi {a, b}, başlangıç durumu q0 ve tek kabul durumu q2'dir. Her durumdan her harf için bir geçiş vardır. Kabul durumuna ulaşamayan d ölü durumu önce elenir; ardından q1 elenerek düzenli ifade elde edilir.
 
 ```mermaid
 graph LR
     S[ ] --> q0((q0))
     q0 -->|a| q1((q1))
+    q0 -->|b| d((d))
     q1 -->|a| q1
     q1 -->|b| q2(((q2)))
+    q2 -->|a,b| d
+    d -->|a,b| d
     style S fill:none,stroke:none
 ```
+
+Durum eleme sırasında çizge, kenarları düzenli ifadelerle etiketlenebilen bir genelleştirilmiş geçiş çizgesine dönüştürülür. d durumundan kabul durumuna yol olmadığı için d üzerinden geçen yollar kabul edilen dile katkı sağlamaz. d elendikten sonra kalan çizgede q0'a gelen ve q2'den çıkan kenar yoktur; bu nedenle q1 doğrudan elenebilir.
 
 Elenen bir q durumu için kural: p → q kenarı R₁, q üzerindeki döngü R₂, q → r kenarı R₃ ise, yeni p → r kenarının etiketi **R₁R₂\*R₃** olur (p → r arasında zaten bir R₄ kenarı varsa etiket R₁R₂\*R₃ + R₄ olur).
 
@@ -284,13 +289,24 @@ P ve Q düzenli ifadeler olmak üzere, X = PX + Q denkleminin bir çözümü **X
 
 Bu lemma, DFA'daki her durum için "o durumdan kabul edilen kelimeler" denklemi yazılıp denklemler sırayla çözülerek düzenli ifade bulunmasını sağlar. Kabul durumlarının denklemine ε terimi eklenir.
 
-Örnek 3'teki DFA için:
+**Bağımsız örnek — çift sayıda a içeren kelimeler:** Alfabesi {a} olan aşağıdaki DFA'da q0 başlangıç ve kabul durumudur. Her a okunduğunda iki durum arasında geçilir.
 
-- q2 = ε
-- q1 = a·q1 + b·q2 = a·q1 + b → Arden ile: **q1 = a\*b**
-- q0 = a·q1 = **aa\*b**
+```mermaid
+graph LR
+    S[ ] --> q0(((q0)))
+    q0 -->|a| q1((q1))
+    q1 -->|a| q0
+    style S fill:none,stroke:none
+```
 
-Sonuç, durum eleme yöntemiyle elde edilen ifadeyle aynıdır.
+X₀ ve X₁, sırasıyla q0 ve q1 durumlarından başlanınca kabul edilen kelimelerin düzenli ifadeleri olsun. q0 kabul durumu olduğu için X₀ denklemine ε eklenir:
+
+- X₀ = ε + a·X₁
+- X₁ = a·X₀
+- Yerine koyunca X₀ = ε + aa·X₀ = aa·X₀ + ε olur.
+- Arden Lemması'nda P = aa ve Q = ε alınır. ε, P'nin dilinde bulunmadığından tek çözüm **X₀ = (aa)\***'dır.
+
+Başlangıç durumu q0 olduğundan DFA'nın kabul ettiği dilin düzenli ifadesi **(aa)\***'dır; ε, aa, aaaa gibi kelimeleri içerir.
 
 ## 5. Alıştırma Soruları
 1. r = (ab)* için Thompson yöntemiyle ε-NFA çiziniz.
